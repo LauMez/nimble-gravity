@@ -20,6 +20,7 @@ export interface JobApplicationPayload {
   jobId: string;
   candidateId: string;
   repoUrl: string;
+  applicationId: string;
 }
 
 export async function getCandidateByEmail(

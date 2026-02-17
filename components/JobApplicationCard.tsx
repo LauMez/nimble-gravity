@@ -8,6 +8,7 @@ interface JobApplicationCardProps {
   title: string;
   uuid: string;
   candidateId: string;
+  applicationId: string;
 }
 
 export default function JobApplicationCard({
@@ -15,6 +16,7 @@ export default function JobApplicationCard({
   title,
   uuid,
   candidateId,
+  applicationId,
 }: JobApplicationCardProps) {
   const [repoUrl, setRepoUrl] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -31,7 +33,7 @@ export default function JobApplicationCard({
     setErrorMsg("");
 
     try {
-      await applyToJobPosition({ uuid, jobId, candidateId, repoUrl: repoUrl.trim() });
+      await applyToJobPosition({ uuid, jobId, candidateId, repoUrl: repoUrl.trim(), applicationId });
       setStatus("success");
     } catch (err) {
       setStatus("error");

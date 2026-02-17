@@ -7,9 +7,10 @@ import JobApplicationCard from "./JobApplicationCard";
 interface JobPositionListProps {
   uuid: string;
   candidateId: string;
+  applicationId: string;
 }
 
-export default function JobPositionList({ uuid, candidateId }: JobPositionListProps) {
+export default function JobPositionList({ uuid, candidateId, applicationId }: JobPositionListProps) {
   const [positions, setPositions] = useState<JobPosition[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -34,6 +35,7 @@ export default function JobPositionList({ uuid, candidateId }: JobPositionListPr
           title={position.title}
           uuid={uuid}
           candidateId={candidateId}
+          applicationId={applicationId}
         />
       ))}
     </ul>

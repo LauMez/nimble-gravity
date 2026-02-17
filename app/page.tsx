@@ -67,7 +67,7 @@ export default function Home() {
           </p>
 
           <h2 className="mb-4 text-xl font-semibold">Open Positions</h2>
-          <JobPositionList uuid={candidate.uuid} candidateId={candidate.candidateId} />
+          <JobPositionList uuid={candidate.uuid} candidateId={candidate.candidateId} applicationId={candidate.applicationId} />
         </div>
       )}
     </div>
